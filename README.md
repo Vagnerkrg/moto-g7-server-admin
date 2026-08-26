@@ -103,7 +103,7 @@ Stack funcionando de ponta a ponta dentro do próprio celular:
 - FastAPI rodando na porta `8080`
 - SQLite como banco local
 - Termux:Boot configurado — o servidor sobe sozinho após reinicialização do celular
-- Acesso local validado anteriormente na rede local, sem publicar endere�os reais
+- Acesso local validado anteriormente na rede local, sem publicar endereços reais
 
 **Descoberta confirmada durante os testes:** o processo do servidor continua rodando dentro do Moto G7/Termux/Ubuntu mesmo quando o terminal `SERVER` do VS Code é fechado. O PC/VS Code **não hospeda** o servidor — ele apenas o acessa. O servidor vive de fato no celular.
 
@@ -127,8 +127,8 @@ Stack funcionando de ponta a ponta dentro do próprio celular:
 
 | Dispositivo | Tailscale IP |
 |---|---|
-| Windows (PC) | `100.XXX.XXX.XXX` |
-| Moto G7 | `100.XXX.XXX.XXX` |
+| Windows (PC) | `<MOTO_TAILSCALE_IP>` |
+| Moto G7 | `<MOTO_TAILSCALE_IP>` |
 
 > ⚠️ IPs mascarados neste documento por segurança. Endereços Tailscale podem mudar e não devem ser tratados como valores permanentes da arquitetura — sempre confira o IP atual no painel do Tailscale caso a conexão falhe.
 
@@ -350,7 +350,7 @@ A raiz operacional da Video Automation no Moto G7 foi reorganizada para `~/video
 
 ### `scripts/admin.ps1`
 
-Script central de administração. Conexão configurada com Moto Host, usuário `<MOTO_USER>`, porta SSH `8022`, autenticação via `C:\\Users\\<WINDOWS_USER>\\.ssh\moto_g7_auto`.
+Script central de administração. Conexão configurada com Moto Host, usuário `<MOTO_USER>`, porta SSH `8022`, autenticação via `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto`.
 
 ```powershell
 .\scripts\admin.ps1
@@ -435,7 +435,7 @@ http://<moto-tailscale-ip>:8080
 
 ### TikTok
 
-`VIDEO_AUTOMATION/CODIGOS/TIKTOK/` contém autenticação (`tiktok_auth.py`) e publicação (`tiktok_publish.py`). Credenciais em `VIDEO_AUTOMATION/CREDENCIAIS/tiktok_tokens.json` — arquivo sensível, fora do controle de versão.
+`VIDEO_AUTOMATION/CODIGOS/TIKTOK/` contém autenticação (`tiktok_auth.py`) e publicação (`tiktok_publish.py`). As credenciais são mantidas apenas localmente e não fazem parte do repositório público.
 
 ### Video Pipeline (Windows)
 
@@ -475,9 +475,9 @@ Objetivo: transformar o Moto G7 em infraestrutura multifuncional — automaçõe
 
 1. **Tailscale** — acesso ao Moto G7 apenas através da rede privada; não há necessidade de abrir portas no roteador nem expor APIs publicamente.
 2. **SSH** — usuário `<MOTO_USER>`, porta `8022`, autenticação por chave.
-3. **Chave privada** — armazenada localmente em `C:\\Users\\<WINDOWS_USER>\\.ssh\moto_g7_auto`. Esta é uma chave privada do Windows e **não deve, em nenhuma hipótese**: ser adicionada ao Git, ser colocada dentro deste repositório, ser enviada ao GitHub, ser compartilhada, ou aparecer em README, documentação pública ou screenshots. O projeto versiona apenas a **referência ao caminho** da chave — nunca a chave em si.
-4. **Chave pública** — instalada em `~/.ssh/authorized_keys` no Moto G7.
-5. **IPs Tailscale** — mascarados neste documento; endereços de rede privada não são publicados nem tratados como permanentes.
+3. **Chave privada** — armazenada localmente em `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto`. Esta é uma chave privada do Windows e **não deve, em nenhuma hipótese**: ser adicionada ao Git, ser colocada dentro deste repositório, ser enviada ao GitHub, ser compartilhada, ou aparecer em README, documentação pública ou screenshots. O projeto versiona apenas a **referência ao caminho** da chave — nunca a chave em si.
+4. **Autenticação SSH** — utiliza chave configurada localmente no ambiente de execução.
+5. **Endereçamento Tailscale** — os endereços reais permanecem fora do repositório público.
 
 > A chave `moto_g7_auto` foi criada **sem passphrase** deliberadamente, para permitir conexão automática via duplo clique no atalho. Isso aumenta a responsabilidade de proteger o Windows e a própria chave privada — é um trade-off consciente entre conveniência e segurança para uso pessoal, não uma configuração "100% segura".
 
@@ -670,10 +670,10 @@ Este projeto será **independente** do `moto-g7-server-admin` e também da Video
 .\scripts\pipeline-control.ps1
 
 # SSH manual
-ssh -p 8022 <MOTO_USER>@<MOTO_TAILSCALE_IP>
+ssh -p 8022 <MOTO_USER>@<moto-tailscale-ip>
 
 # SSH com chave automática
-ssh -i "$env:USERPROFILE\.ssh\moto_g7_auto" -o IdentitiesOnly=yes -p 8022 <MOTO_USER>@<MOTO_TAILSCALE_IP>
+ssh -i "$env:USERPROFILE\.ssh\moto_g7_auto" -o IdentitiesOnly=yes -p 8022 <MOTO_USER>@<moto-tailscale-ip>
 
 # FastAPI (protótipo Etapa 1, rede Tailscale)
 http://<moto-tailscale-ip>:8080
@@ -688,7 +688,7 @@ http://<moto-tailscale-ip>:8080
 | Moto G7 não responde | Rodar `health-check.bat` para isolar em qual camada está a falha |
 | SSH não conecta | Verificar porta `8022` acessível e Tailscale conectado nos dois dispositivos |
 | FastAPI inacessível | Verificar porta `8080` via `Test-NetConnection` |
-| Chave SSH não funciona | Verificar se `C:\\Users\\<WINDOWS_USER>\\.ssh\moto_g7_auto` existe e se a chave pública está em `~/.ssh/authorized_keys` no Moto G7 |
+| Chave SSH não funciona | Verificar se `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto` existe e se a chave pública está em `~/.ssh/authorized_keys` no Moto G7 |
 | VS Code Task não aparece | Usar `.\scripts\admin.ps1` diretamente no terminal como alternativa |
 | Atalho da Área de Trabalho fecha ou não executa | Verificar se aponta para `launch-admin.bat` e se o caminho do projeto está correto |
 | Pipeline OFF | Checar `pipeline-on-off.bat` / `pipeline-control.ps1` |
@@ -705,7 +705,7 @@ http://<moto-tailscale-ip>:8080
 
 ## ⚠️ Security Notes
 
-Não versionar chaves SSH nem `.env`. Não expor as portas `8022`/`8080` no roteador. Não publicar IPs (públicos ou privados) do Windows ou do Moto G7. Proteger a conta Tailscale (login único de acesso a toda a rede privada). Proteger o Windows — a chave sem passphrase depende da segurança do próprio PC. Fazer backup da configuração importante (scripts, `tasks.json`, referência de chaves, credenciais do TikTok). Considerar rotação/revogação de chaves SSH no futuro.
+Não versionar chaves SSH nem `.env`. Não expor as portas `8022`/`8080` no roteador. Não publicar IPs (públicos ou privados) do Windows ou do Moto G7. Proteger a conta Tailscale (login único de acesso a toda a rede privada). Proteger o Windows — a chave sem passphrase depende da segurança do próprio PC. Manter backup local das configurações e credenciais necessárias à operação. Considerar rotação/revogação de chaves SSH no futuro.
 
 ---
 
