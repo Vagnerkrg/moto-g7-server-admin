@@ -1,0 +1,33 @@
+# Secrets and credentials
+**/CREDENCIAIS/
+**/*token*.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime state and logs
+**/logs/
+**/*state*.json
+**/automation_state.json
+**/research_state.json
+*.log
+
+# Generated/runtime files
+__pycache__/
+*.py[cod]
+*.bak
+*.bak-*
+*.tmp
+*.mp4
+
+# Local/archive data
+ARCHIVE/
+DADOS/CONTROL/logs/
+VIDEO_AUTOMATION/DADOS/
+
+# OS / IDE
+Thumbs.db
+.DS_Store

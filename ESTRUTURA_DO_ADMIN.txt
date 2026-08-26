@@ -1,0 +1,303 @@
+MOTO-G7-SERVER-ADMIN — ESTRUTURA DO CENTRO DE CONTROLE
+======================================================
+
+OBJETIVO
+--------
+
+Este arquivo explica a função das principais pastas e arquivos do projeto
+moto-g7-server-admin.
+
+O projeto é o CENTRO DE CONTROLE da Video Automation no Windows.
+
+A execução pesada e o estado principal da automação ficam no MOTO G7.
+Este projeto administra, monitora e aciona essa automação.
+
+
+ESTRUTURA DA RAIZ
+-----------------
+
+moto-g7-server-admin/
++-- BAT/
++-- scripts/
++-- DADOS/
++-- VIDEO_AUTOMATION/
++-- ARCHIVE/
++-- .vscode/
++-- README.md
+
+
+1. BAT/
+--------
+
+CAMADA: OPERAÇÃO / INTERFACE DO OPERADOR
+
+Responsabilidade:
+Contém os atalhos de execução usados diretamente pelo operador.
+
+health-check.bat
+    Executa verificações rápidas do ambiente.
+
+launch-admin.bat
+    Inicia o ambiente administrativo.
+
+monitor.bat
+    Abre o painel visual de monitoramento.
+
+Pesquisa-Manual.bat
+    Dispara manualmente o ciclo de pesquisa no MOTO G7.
+
+pipeline-on-off.bat
+    Menu principal de controle:
+        [1] Ligar Pipeline
+        [2] Desligar Pipeline
+        [3] Full Reset
+        [4] Sair
+
+
+2. scripts/
+------------
+
+CAMADA: CONTROLE / ADMINISTRAÇÃO
+
+Responsabilidade:
+Contém os scripts PowerShell responsáveis pelo controle da infraestrutura.
+
+admin.ps1
+    Rotinas administrativas do projeto.
+
+health-check.ps1
+    Verificações de saúde dos serviços.
+
+monitor.ps1
+    Painel somente leitura.
+    Consulta o estado oficial do MOTO G7 e apresenta:
+        serviços
+        tarefa atual
+        processo
+        filas
+        publicação
+        erros
+        contadores
+
+pipeline-control.ps1
+    Controlador principal da Suite.
+    Liga, desliga e consulta o estado da automação.
+    Também controla o Scheduler e os serviços locais necessários.
+
+
+3. DADOS/
+----------
+
+CAMADA: ESTADO DO ADMINISTRADOR WINDOWS
+
+Responsabilidade:
+Armazena dados usados exclusivamente pelo lado Windows do controle.
+
+CONTROL/
+    Contém o estado necessário ao controlador.
+
+pipeline-control.json
+    Estado do controle da pipeline no Windows.
+
+logs/
+    Logs dos serviços locais:
+        MoneyPrinter
+        Ollama
+        Watcher
+
+Regra:
+DADOS/CONTROL não deve ser removido durante uma limpeza geral,
+pois faz parte da infraestrutura do controlador.
+
+
+4. VIDEO_AUTOMATION/
+--------------------
+
+CAMADA: OPERAÇÃO DA VIDEO AUTOMATION NO PC
+
+Responsabilidade:
+Contém componentes que continuam ativos no Windows, principalmente
+o Watcher, publicação TikTok e integração da pipeline.
+
+CODIGOS/
+    Código executável da automação no Windows.
+
+    MONITOR/
+        pipeline_monitor.py
+        Monitor auxiliar da automação.
+
+    PESQUISA/
+        google_trends.py
+        tiktok_trends.py
+        topic_engine.py
+        topic_filter.py
+        trend_ranker.py
+        scheduler.py
+        README.md
+
+        Responsabilidade:
+        Pesquisa, classificação e preparação de temas.
+
+    PIPELINE/
+        move_to_publication.py
+
+        Responsabilidade:
+        Move vídeos entre as etapas da pipeline de publicação.
+
+    TIKTOK/
+        tiktok_auth.py
+        tiktok_publish.py
+
+        Responsabilidade:
+        Autenticação e publicação no TikTok.
+
+    WATCHER/
+        publish_watcher.py
+
+        Responsabilidade:
+        Monitora vídeos prontos, controla a transição para publicação,
+        acompanha estados e aciona o publicador TikTok.
+
+CREDENCIAIS/
+    Contém credenciais sensíveis da integração TikTok.
+
+    Credenciais de autenticação/publicação são mantidas apenas localmente e não são versionadas.
+
+    REGRA:
+    Nunca mover, duplicar ou publicar este arquivo sem necessidade.
+    É conteúdo sensível.
+
+DADOS/
+    Dados utilizados pelos componentes ativos do PC.
+
+    PESQUISA/
+        google_trends_latest.json
+        top_topics_latest.json
+
+        Resultados mais recentes da camada de pesquisa.
+
+VIDEO_PIPELINE/
+    Estrutura operacional dos arquivos de vídeo.
+
+    VIDEO_PRONTO/
+        Vídeos prontos para publicação.
+
+    PUBLICACAO/
+        Vídeos aguardando/entrando no fluxo de publicação.
+
+    PUBLICADO/
+        Vídeos que já passaram pela publicação.
+
+
+5. ARCHIVE/
+-----------
+
+CAMADA: HISTÓRICO / LEGADO
+
+Responsabilidade:
+Conserva arquivos que não fazem mais parte da execução atual,
+mas que ainda possuem valor histórico, técnico ou de auditoria.
+
+Estrutura atual:
+
+ARCHIVE/
++-- 2026-08-25/
+    +-- fixes/
+    +-- legacy-data/
+    +-- old-monitor-backups/
+    +-- publicacao-logs/
+    +-- video-errors/
+    +-- video_automation_impl_v2/
+
+fixes/
+    Patches antigos utilizados durante o desenvolvimento.
+
+legacy-data/
+    Dados antigos não utilizados pela execução atual.
+
+old-monitor-backups/
+    Versões anteriores do monitor.
+
+publicacao-logs/
+    Logs históricos de publicação.
+
+video-errors/
+    Vídeos gerados por execuções anteriores que terminaram com erro.
+
+video_automation_impl_v2/
+    Pacote histórico da implementação V2.
+
+
+6. .vscode/
+-----------
+
+CAMADA: AMBIENTE DE DESENVOLVIMENTO
+
+Contém configurações específicas do VS Code para o projeto.
+
+
+7. README.md
+------------
+
+DOCUMENTAÇÃO PRINCIPAL
+
+Apresenta a finalidade geral do projeto e suas informações principais.
+
+
+FLUXO DO CENTRO DE CONTROLE
+----------------------------
+
+OPERADOR
+    ?
+BAT/
+    ?
+scripts/
+    ?
+controle Windows
+    ?
+MOTO G7 / video_automation
+    ?
+pesquisa
+    ?
+fila
+    ?
+geração
+    ?
+Watcher
+    ?
+TikTok
+    ?
+MONITOR
+
+
+REGRAS DE ORGANIZAÇÃO
+---------------------
+
+1. BAT contém somente atalhos e interfaces de operação.
+2. scripts contém controle administrativo PowerShell.
+3. DADOS/CONTROL contém estado e logs do administrador Windows.
+4. VIDEO_AUTOMATION contém componentes ativos do pipeline no PC.
+5. CREDENCIAIS contém somente dados sensíveis necessários.
+6. ARCHIVE contém versões antigas e históricos.
+7. Arquivos temporários não devem permanecer na raiz do projeto.
+8. Novos componentes devem ser colocados na camada correspondente.
+9. Não alterar caminhos de componentes ativos sem validar todas as
+   dependências.
+
+
+PRINCÍPIO ARQUITETURAL
+----------------------
+
+moto-g7-server-admin
+    =
+CENTRO DE CONTROLE WINDOWS
+
+video_automation no MOTO G7
+    =
+NÚCLEO DA AUTOMAÇÃO
+
+O Windows controla e monitora.
+O MOTO G7 executa a automação principal.
+
+A separação entre controle, execução, estado e histórico deve ser
+mantida para evitar acoplamento e facilitar manutenção futura.
