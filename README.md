@@ -1,4 +1,4 @@
-# 🛰️ Moto G7 Personal Server — Remote Administration & Video Automation Control
+﻿# 🛰️ Moto G7 Personal Server — Remote Administration & Video Automation Control
 
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
@@ -88,7 +88,6 @@ Windows PC
                      ├── state/
                      ├── logs/
                      ├── backup/
-                     └── archive/
 ```
 
 **Princípio central:** Windows controla e monitora a automação; o Moto G7 executa a automação principal (pesquisa, fila, geração de vídeo).
@@ -245,7 +244,6 @@ C:\Projetos\moto-g7-server-admin\
 ├── .vscode\
 │   └── tasks.json
 │
-├── ARCHIVE\
 │   └── 2026-08-25\
 │       ├── fixes\
 │       ├── legacy-data\
@@ -290,7 +288,6 @@ C:\Projetos\moto-g7-server-admin\
 └── README.md
 ```
 
-> A pasta `ARCHIVE/2026-08-25/` reúne código, logs e backups de monitor descontinuados durante a reorganização, preservados por rastreabilidade em vez de simplesmente apagados.
 
 ---
 
@@ -329,7 +326,6 @@ A raiz operacional da Video Automation no Moto G7 foi reorganizada para `~/video
 ├── backup/
 │   └── 2026-08-25/final/
 │
-└── archive/
     └── 2026-08-25/
 ```
 
@@ -340,7 +336,6 @@ A raiz operacional da Video Automation no Moto G7 foi reorganizada para `~/video
 - **`state/`** — estado operacional: fila, monitor, histórico e contadores.
 - **`logs/`** — observabilidade da execução.
 - **`backup/`** — cópias controladas de segurança.
-- **`archive/`** — histórico e componentes legados.
 
 > Esta estrutura documenta especificamente a Video Automation. O protótipo FastAPI + SQLite da Etapa 1 continua rodando no Moto G7 via Termux:Boot; sua estrutura de diretórios não foi detalhada neste documento por não ter sido reconfirmada durante a reorganização de 25/08.
 
@@ -506,7 +501,6 @@ Durante a configuração inicial também foi criada uma chave chamada `moto_g7_a
 Trabalho de reorganização realizado em 25/08/2026:
 
 **Moto G7:**
-- criação de `~/video_automation/`, com separação em `bin`, `pesquisa`, `state`, `logs`, `backup`, `archive`;
 - migração dos scripts ativos e atualização dos caminhos internos;
 - atualização dos BATs e scripts PowerShell do lado Windows para os novos caminhos;
 - remoção de scripts soltos legados na HOME, arquivos `.bak`, patches temporários e `__pycache__`;
@@ -516,7 +510,6 @@ Trabalho de reorganização realizado em 25/08/2026:
 - criação da estrutura `~/Web/Site` e `~/Web/portifolio`.
 
 **Windows:**
-- criação de `ARCHIVE/2026-08-25/`;
 - arquivamento do `video_automation_impl_v2`, de `fix_queue_manager_tier_transition.py` e de logs históricos de publicação;
 - consolidação de backups antigos do monitor;
 - remoção de MP4s históricos associados a erros de publicação;
@@ -594,8 +587,6 @@ Durante os testes, uma execução registrou falha na etapa de publicação — o
 5. **Monitor somente leitura** — observabilidade nunca deve poder alterar o estado que observa.
 6. **Estado persistente separado do histórico** (`queue_state`, `monitor_state`, `history_state` como arquivos distintos).
 7. **FULL RESET** como caminho explícito para zerar a suíte, em vez de depurar estado acumulado.
-8. **Estrutura organizada por camadas** (`bin`, `pesquisa`, `state`, `logs`, `backup`, `archive`).
-9. **Arquivamento antes de remoção** — código e dados descontinuados vão para `ARCHIVE/`/`archive/` antes de descarte definitivo.
 10. **Separação deliberada entre administração, Video Automation e o futuro `personal-ai-server`** — três responsabilidades, três ciclos de vida.
 
 ---
