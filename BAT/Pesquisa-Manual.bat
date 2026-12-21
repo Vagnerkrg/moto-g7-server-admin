@@ -4,7 +4,7 @@ title PESQUISA MANUAL
 
 set "MotoHost=<MOTO_TAILSCALE_IP>"
 set "MotoUser=<MOTO_USER>"
-set "MotoPort=8022"
+set "MotoPort=<SSH_PORT>"
 set "SshKey=%USERPROFILE%\.ssh\moto_g7_auto"
 
 powershell.exe -NoProfile -WindowStyle Hidden -Command ^

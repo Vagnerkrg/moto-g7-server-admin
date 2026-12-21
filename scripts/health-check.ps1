@@ -1,5 +1,5 @@
 $MotoHost = "<MOTO_TAILSCALE_IP>"
-$SshPort = 8022
+$SshPort = <SSH_PORT>
 $ApiPort = 8080
 
 Write-Host "==========================================" -ForegroundColor Cyan

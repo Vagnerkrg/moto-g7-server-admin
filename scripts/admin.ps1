@@ -1,6 +1,6 @@
 $MotoHost = "<MOTO_TAILSCALE_IP>"
 $MotoUser = "<MOTO_USER>"
-$MotoPort = 8022
+$MotoPort = <SSH_PORT>
 $SshKey = "$env:USERPROFILE\.ssh\moto_g7_auto"
 
 Write-Host "==========================================" -ForegroundColor Cyan

@@ -27,7 +27,7 @@ $OllamaExe = "ollama.exe"
 
 $MotoHost = "<MOTO_TAILSCALE_IP>"
 $MotoUser = "<MOTO_USER>"
-$MotoPort = 8022
+$MotoPort = <SSH_PORT>
 $SshKey = "$env:USERPROFILE\.ssh\moto_g7_auto"
 
 $RemoteStateFile = "~/video_automation/state/monitor_state.json"
@@ -137,7 +137,7 @@ function Get-BoxLine {
         $Content = $Content.Substring(0, $InnerWidth)
     }
 
-    return "¦$Content¦"
+    return "Â¦$ContentÂ¦"
 }
 
 function Get-BoxTop {
@@ -145,7 +145,7 @@ function Get-BoxTop {
 }
 
 function Get-BoxMid {
-    return "¦" + ("-" * $InnerWidth) + "¦"
+    return "Â¦" + ("-" * $InnerWidth) + "Â¦"
 }
 
 function Get-BoxBottom {
@@ -378,7 +378,7 @@ function Build-Frame {
     # OLLAMA VERSION
     # -----------------------------------------------------------------
 
-    $ollamaVersion = "—"
+    $ollamaVersion = "â€”"
 
     try {
 
@@ -436,7 +436,7 @@ function Build-Frame {
         $hasLastError
     ) {
 
-        $statusGeral = "¦ ATENÇÃO"
+        $statusGeral = "Â¦ ATENÃ‡ÃƒO"
     }
     else {
 
@@ -507,7 +507,7 @@ function Build-Frame {
     # -----------------------------------------------------------------
 
     $lines.Add((
-        Get-BoxLine " SERVIÇOS"
+        Get-BoxLine " SERVIÃ‡OS"
     ))
 
     $mptVisual =
@@ -554,7 +554,7 @@ function Build-Frame {
         Get-BoxLine (
             "   Scheduler(G7)  " +
             $schedulerVisual +
-            "   próx " +
+            "   prÃ³x " +
             $SchedulerHorario
         )
     ))
@@ -622,7 +622,7 @@ function Build-Frame {
 
         $lines.Add((
             Get-BoxLine (
-                "   Criação vídeo  - " +
+                "   CriaÃ§Ã£o vÃ­deo  - " +
                 (ProcessText $process.creation)
             )
         ))
@@ -636,7 +636,7 @@ function Build-Frame {
 
         $lines.Add((
             Get-BoxLine (
-                "   Publicação     - " +
+                "   PublicaÃ§Ã£o     - " +
                 (ProcessText $process.publication)
             )
         ))
@@ -662,7 +662,7 @@ function Build-Frame {
         ))
 
         $lines.Add((
-            Get-BoxLine "   Criação vídeo  - ?"
+            Get-BoxLine "   CriaÃ§Ã£o vÃ­deo  - ?"
         ))
 
         $lines.Add((
@@ -670,7 +670,7 @@ function Build-Frame {
         ))
 
         $lines.Add((
-            Get-BoxLine "   Publicação     - ?"
+            Get-BoxLine "   PublicaÃ§Ã£o     - ?"
         ))
 
         $lines.Add((
@@ -689,7 +689,7 @@ function Build-Frame {
     $lines.Add((Get-BoxMid))
 
     $lines.Add((
-        Get-BoxLine " PUBLICAÇÃO"
+        Get-BoxLine " PUBLICAÃ‡ÃƒO"
     ))
 
     $lines.Add((
@@ -761,11 +761,11 @@ function Build-Frame {
 
     $lines.Add((
         Get-BoxLine (
-            "   Produção      " +
+            "   ProduÃ§Ã£o      " +
             $producao.ToString().PadRight(8) +
             "Pendentes     " +
             $pendentes.ToString().PadRight(8) +
-            "Concluídos    " +
+            "ConcluÃ­dos    " +
             $concluidos
         )
     ))
@@ -806,7 +806,7 @@ function Build-Frame {
 
         $last = $errors.last
 
-        $tierText = "—"
+        $tierText = "â€”"
 
         if (
             $null -ne $last.tier -and
@@ -832,7 +832,7 @@ function Build-Frame {
                 $stageText
             )
         ) {
-            $stageText = "—"
+            $stageText = "â€”"
         }
 
         if (
@@ -840,14 +840,14 @@ function Build-Frame {
                 $messageText
             )
         ) {
-            $messageText = "Erro sem descrição."
+            $messageText = "Erro sem descriÃ§Ã£o."
         }
 
         $lines.Add((
             Get-BoxLine (
                 "   Tier " +
                 $tierText +
-                " — " +
+                " â€” " +
                 $stageText
             )
         ))
@@ -878,21 +878,21 @@ function Build-Frame {
 
     $lines.Add((
         Get-BoxLine (
-            " Última leitura   " +
+            " Ãšltima leitura   " +
             (Get-Date -Format "HH:mm:ss")
         )
     ))
 
     $lines.Add((
         Get-BoxLine (
-            " Próximo ciclo    " +
+            " PrÃ³ximo ciclo    " +
             $SchedulerHorario
         )
     ))
 
     $lines.Add((
         Get-BoxLine (
-            " Atualização      " +
+            " AtualizaÃ§Ã£o      " +
             $RefreshIntervalSeconds +
             "s"
         )

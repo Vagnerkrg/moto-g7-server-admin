@@ -60,7 +60,7 @@ $WatcherErrorLog = Join-Path $LogDir "watcher-error.log"
 
 $MotoHost = "<MOTO_TAILSCALE_IP>"
 $MotoUser = "<MOTO_USER>"
-$MotoPort = 8022
+$MotoPort = <SSH_PORT>
 $SshKey = "$env:USERPROFILE\.ssh\moto_g7_auto"
 
 $SchedulerScript = "~/video_automation/pesquisa/ciclo_diario.py"
@@ -340,7 +340,7 @@ function Start-Ollama {
     }
 
     if (-not (Test-Path $OllamaExe)) {
-        throw "Ollama n„o encontrado: $OllamaExe"
+        throw "Ollama n√£o encontrado: $OllamaExe"
     }
 
     $process = Start-Process `
@@ -374,7 +374,7 @@ function Start-Ollama {
         -ProcessIdValue $process.Id
 
     throw `
-        "Ollama iniciou, mas a porta 11434 n„o abriu em atÈ 30 segundos."
+        "Ollama iniciou, mas a porta 11434 n√£o abriu em at√© 30 segundos."
 }
 
 # =====================================================================
@@ -392,11 +392,11 @@ function Start-Mpt {
     }
 
     if (-not (Test-Path $MptPython)) {
-        throw "Python do MoneyPrinter n„o encontrado: $MptPython"
+        throw "Python do MoneyPrinter n√£o encontrado: $MptPython"
     }
 
     if (-not (Test-Path $MptMain)) {
-        throw "main.py n„o encontrado: $MptMain"
+        throw "main.py n√£o encontrado: $MptMain"
     }
 
     $process = Start-Process `
@@ -431,7 +431,7 @@ function Start-Mpt {
         -ProcessIdValue $process.Id
 
     throw `
-        "MoneyPrinter iniciou, mas a porta 8080 n„o abriu em atÈ 30 segundos."
+        "MoneyPrinter iniciou, mas a porta 8080 n√£o abriu em at√© 30 segundos."
 }
 
 # =====================================================================
@@ -449,7 +449,7 @@ function Start-Watcher {
     }
 
     if (-not (Test-Path $WatcherScriptPath)) {
-        throw "Watcher n„o encontrado: $WatcherScriptPath"
+        throw "Watcher n√£o encontrado: $WatcherScriptPath"
     }
 
     $process = Start-Process `
@@ -484,7 +484,7 @@ function Start-Watcher {
         -ProcessIdValue $process.Id
 
     throw `
-        "Watcher iniciou, mas a porta 8081 n„o abriu em atÈ 30 segundos."
+        "Watcher iniciou, mas a porta 8081 n√£o abriu em at√© 30 segundos."
 }
 
 # =====================================================================
@@ -529,7 +529,7 @@ echo `$! > $SchedulerPidFile
     $schedulerPid = Get-SchedulerPid
 
     if (-not (Test-ProcessOnMoto $schedulerPid)) {
-        throw "Scheduler n„o permaneceu ativo no Moto G7."
+        throw "Scheduler n√£o permaneceu ativo no Moto G7."
     }
 
     return [pscustomobject]@{
@@ -686,7 +686,7 @@ function Start-Pipeline {
         }
         else {
             Write-Host `
-                "Ollama j· estava ONLINE." `
+                "Ollama j√° estava ONLINE." `
                 -ForegroundColor Green
         }
 
@@ -700,7 +700,7 @@ function Start-Pipeline {
         }
         else {
             Write-Host `
-                "MoneyPrinter j· estava ONLINE." `
+                "MoneyPrinter j√° estava ONLINE." `
                 -ForegroundColor Green
         }
 
@@ -714,7 +714,7 @@ function Start-Pipeline {
         }
         else {
             Write-Host `
-                "Watcher j· estava ONLINE." `
+                "Watcher j√° estava ONLINE." `
                 -ForegroundColor Green
         }
 
@@ -728,11 +728,11 @@ function Start-Pipeline {
         }
         else {
             Write-Host `
-                "Scheduler j· estava ONLINE." `
+                "Scheduler j√° estava ONLINE." `
                 -ForegroundColor Green
         }
 
-        # SÛ agora o estado passa para ON.
+        # S√≥ agora o estado passa para ON.
         Write-ControlState `
             -Pipeline "ON" `
             -OllamaPid $ollama.ProcessId `
@@ -761,7 +761,7 @@ function Start-Pipeline {
             -ForegroundColor Red
         Write-Host ""
 
-        # Rollback somente do que o ON desta execuÁ„o iniciou.
+        # Rollback somente do que o ON desta execu√ß√£o iniciou.
 
         if ($scheduler -and $scheduler.Owned) {
             try {
@@ -828,7 +828,7 @@ function Stop-Pipeline {
     }
     else {
         Write-Host `
-            "Scheduler mantido: n„o foi iniciado por este controlador." `
+            "Scheduler mantido: n√£o foi iniciado por este controlador." `
             -ForegroundColor DarkYellow
     }
 
@@ -846,7 +846,7 @@ function Stop-Pipeline {
     }
     else {
         Write-Host `
-            "Watcher mantido: n„o foi iniciado por este controlador." `
+            "Watcher mantido: n√£o foi iniciado por este controlador." `
             -ForegroundColor DarkYellow
     }
 
@@ -864,7 +864,7 @@ function Stop-Pipeline {
     }
     else {
         Write-Host `
-            "MoneyPrinter mantido: n„o foi iniciado por este controlador." `
+            "MoneyPrinter mantido: n√£o foi iniciado por este controlador." `
             -ForegroundColor DarkYellow
     }
 
@@ -882,7 +882,7 @@ function Stop-Pipeline {
     }
     else {
         Write-Host `
-            "Ollama mantido: n„o foi iniciado por este controlador." `
+            "Ollama mantido: n√£o foi iniciado por este controlador." `
             -ForegroundColor DarkYellow
     }
 
@@ -931,7 +931,7 @@ function Stop-Pipeline {
 }
 
 # =====================================================================
-# EXECU«√O
+# EXECU√á√ÉO
 # =====================================================================
 
 switch ($Action) {
