@@ -548,7 +548,7 @@ def monitorar_tasks_moneyprinter():
         state = tarefa.get("state")
 
         # MoneyPrinter:
-        # state = 1 -> concluÌdo
+        # state = 1 -> conclu√≠do
         # state = -1 -> erro
         if state != 1:
             continue
@@ -567,7 +567,7 @@ def monitorar_tasks_moneyprinter():
             {},
         )
 
-        # J· processada pelo nosso Watcher.
+        # J√° processada pelo nosso Watcher.
         if estado_existente.get(
             "queue_status"
         ) in {
@@ -601,7 +601,7 @@ def monitorar_tasks_moneyprinter():
                     "=============================================="
                 )
                 print(
-                    "TASK CONCLUÕDA DETECTADA"
+                    "TASK CONCLU√çDA DETECTADA"
                 )
                 print(
                     "=============================================="
@@ -1331,7 +1331,7 @@ class StatusHandler(
 def iniciar_servidor_status():
     servidor = ThreadingHTTPServer(
         (
-            "0.0.0.0",
+            "127.0.0.1",
             STATUS_PORT,
         ),
         StatusHandler,
@@ -1339,7 +1339,7 @@ def iniciar_servidor_status():
 
     print(
         "API de status: "
-        f"http://0.0.0.0:{STATUS_PORT}"
+        f"http://127.0.0.1:{STATUS_PORT}"
     )
 
     servidor.serve_forever()

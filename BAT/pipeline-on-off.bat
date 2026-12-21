@@ -7,7 +7,7 @@ set "CONTROL=%~dp0..\scripts\pipeline-control.ps1"
 
 set "MOTO_HOST=<MOTO_TAILSCALE_IP>"
 set "MOTO_USER=<MOTO_USER>"
-set "MOTO_PORT=8022"
+set "MOTO_PORT=<SSH_PORT>"
 set "SSH_KEY=%USERPROFILE%\.ssh\moto_g7_auto"
 
 :MENU

@@ -29,7 +29,7 @@ WATCHER_PORT = 8081
 
 MOTO_HOST = "<MOTO_TAILSCALE_IP>"
 MOTO_USER = "<MOTO_USER>"
-MOTO_PORT = 8022
+MOTO_PORT = <SSH_PORT>
 SSH_KEY = str(Path.home() / ".ssh" / "moto_g7_auto")
 
 INTERVAL = 2
@@ -126,37 +126,37 @@ def renderizar_tabela(estados: dict) -> list[str]:
         "TAREFAS",
         "",
         "+------------------------------------------------------------------------------------------------+",
-        "¦ Tarefa     ¦ Tema                     ¦ Criando    ¦ Movido Publicacao  ¦ Publicado ¦ Deletado ¦",
-        "¦------------+--------------------------+------------+--------------------+-----------+----------¦",
+        "Â¦ Tarefa     Â¦ Tema                     Â¦ Criando    Â¦ Movido Publicacao  Â¦ Publicado Â¦ Deletado Â¦",
+        "Â¦------------+--------------------------+------------+--------------------+-----------+----------Â¦",
     ]
 
     if not estados:
         linhas.append(
-            "¦ Nenhuma tarefa registrada                                                                     ¦"
+            "Â¦ Nenhuma tarefa registrada                                                                     Â¦"
         )
     else:
         for task_id, estado in estados.items():
-            deletado = "OK" if estado.get("deleted") else "—"
-            publicado = "OK" if estado.get("published") else "—"
-            movido = "OK" if estado.get("moved_to_publication") else "—"
+            deletado = "OK" if estado.get("deleted") else "â€”"
+            publicado = "OK" if estado.get("published") else "â€”"
+            movido = "OK" if estado.get("moved_to_publication") else "â€”"
 
-            progresso = estado.get("progress", "—")
+            progresso = estado.get("progress", "â€”")
             criando = (
                 f"{progresso}%"
                 if isinstance(progresso, (int, float))
                 else str(progresso)
             )
 
-            tema = truncar(estado.get("theme", "—"), 24)
+            tema = truncar(estado.get("theme", "â€”"), 24)
             task_curta = str(task_id)[:10]
 
             linhas.append(
-                f"¦ {task_curta:<10} ¦ "
-                f"{tema:<24} ¦ "
-                f"{criando:<10} ¦ "
-                f"{movido:<18} ¦ "
-                f"{publicado:<9} ¦ "
-                f"{deletado:<8} ¦"
+                f"Â¦ {task_curta:<10} Â¦ "
+                f"{tema:<24} Â¦ "
+                f"{criando:<10} Â¦ "
+                f"{movido:<18} Â¦ "
+                f"{publicado:<9} Â¦ "
+                f"{deletado:<8} Â¦"
             )
 
     linhas.append(
@@ -185,7 +185,7 @@ def renderizar() -> None:
     os.system("cls")
 
     print("+--------------------------------------------------------------+")
-    print("¦              VIDEO AUTOMATION - MONITOR                     ¦")
+    print("Â¦              VIDEO AUTOMATION - MONITOR                     Â¦")
     print("+--------------------------------------------------------------+")
     print()
 
@@ -207,7 +207,7 @@ def renderizar() -> None:
 
     print("\n".join(renderizar_tabela(estados)))
     print()
-    print("Atualização automática: 2s")
+    print("AtualizaÃ§Ã£o automÃ¡tica: 2s")
     print("Pressione qualquer tecla para sair.")
 
 

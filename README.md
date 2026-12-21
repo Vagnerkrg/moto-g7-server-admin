@@ -1,4 +1,4 @@
-﻿# 🛰️ Moto G7 Personal Server — Remote Administration & Video Automation Control
+# 🛰️ Moto G7 Personal Server — Remote Administration & Video Automation Control
 
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
@@ -14,6 +14,9 @@
 ![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
 
 > Administração remota de um servidor pessoal Android via Tailscale e SSH por chave — e, sobre essa mesma base, orquestração de uma suíte de automação de vídeos com fila por Tiers, monitor de observabilidade e estado persistente.
+
+
+> **Segurança:** este repositório público contém somente exemplos sanitizados. Endereços, porta SSH, usuário e caminhos reais ficam apenas na configuração local/privada do dono; placeholders como `127.0.0.1` e `<SSH_PORT>` devem ser substituídos localmente, nunca commitados. Nenhuma senha, chave ou token deve ser versionado.
 
 ---
 
@@ -47,7 +50,7 @@ Windows PC
    │
    │  Tailscale (rede privada)
    │
-   ├──> SSH :8022  ──> Termux ──> Ubuntu (proot)
+   ├──> SSH :<SSH_PORT>  ──> Termux ──> Ubuntu (proot)
    │
    └──> HTTP :8080 ──> FastAPI (protótipo pessoal) ──> SQLite
 ```
@@ -75,7 +78,7 @@ Windows PC
    │
    │  Tailscale (rede privada)
    │
-   └── SSH :8022
+   └── SSH :<SSH_PORT>
          │
          ▼
       Moto G7
@@ -136,10 +139,10 @@ Stack funcionando de ponta a ponta dentro do próprio celular:
 | Teste | Comando | Resultado |
 |---|---|---|
 | Ping via Tailscale | `ping <moto-tailscale-ip>` | 4 enviados / 4 recebidos / 0% perda / ~104 ms |
-| Porta SSH aberta | `Test-NetConnection <ip> -Port 8022` | `TcpTestSucceeded = True` |
+| Porta SSH aberta | `Test-NetConnection <ip> -Port <SSH_PORT>` | `TcpTestSucceeded = True` |
 | Porta FastAPI aberta | `Test-NetConnection <ip> -Port 8080` | `TcpTestSucceeded = True` |
-| SSH manual (senha) | `ssh -p 8022 <MOTO_USER>@<ip>` | Autenticado, shell `~ $` confirmado |
-| SSH por chave | `ssh -i "$env:USERPROFILE\.ssh\moto_g7_auto" -o IdentitiesOnly=yes -p 8022 <MOTO_USER>@<ip>` | Entrada automática, sem senha, sem passphrase |
+| SSH manual (senha) | `ssh -p <SSH_PORT> <MOTO_USER>@<ip>` | Autenticado, shell `~ $` confirmado |
+| SSH por chave | `ssh -i "$env:USERPROFILE\.ssh\moto_g7_auto" -o IdentitiesOnly=yes -p <SSH_PORT> <MOTO_USER>@<ip>` | Entrada automática, sem senha, sem passphrase |
 
 > ✅ Conectividade TCP com a porta 8080 validada via Tailscale. A validação de endpoint HTTP da aplicação (Etapa 1) fica registrada como pendente de aprofundamento futuro.
 
@@ -345,7 +348,7 @@ A raiz operacional da Video Automation no Moto G7 foi reorganizada para `~/video
 
 ### `scripts/admin.ps1`
 
-Script central de administração. Conexão configurada com Moto Host, usuário `<MOTO_USER>`, porta SSH `8022`, autenticação via `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto`.
+Script central de administração. Conexão configurada com Moto Host, usuário `<MOTO_USER>`, porta SSH `<SSH_PORT>`, autenticação via `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto`.
 
 ```powershell
 .\scripts\admin.ps1
@@ -361,7 +364,7 @@ launch-admin.bat → admin.ps1 → SSH → Tailscale → Moto G7
 
 ### `scripts/health-check.ps1` / `BAT\health-check.bat`
 
-Testa três camadas em sequência: conectividade Tailscale com o Moto, porta SSH `8022` e porta FastAPI `8080`. **Não executa uma chamada HTTP à API** — a verificação da porta 8080 é apenas de conectividade TCP.
+Testa três camadas em sequência: conectividade Tailscale com o Moto, porta SSH `<SSH_PORT>` e porta FastAPI `8080`. **Não executa uma chamada HTTP à API** — a verificação da porta 8080 é apenas de conectividade TCP.
 
 ```text
 OK - Moto G7 acessivel
@@ -469,7 +472,7 @@ Objetivo: transformar o Moto G7 em infraestrutura multifuncional — automaçõe
 ### Camadas de segurança atuais
 
 1. **Tailscale** — acesso ao Moto G7 apenas através da rede privada; não há necessidade de abrir portas no roteador nem expor APIs publicamente.
-2. **SSH** — usuário `<MOTO_USER>`, porta `8022`, autenticação por chave.
+2. **SSH** — usuário `<MOTO_USER>`, porta `<SSH_PORT>`, autenticação por chave.
 3. **Chave privada** — armazenada localmente em `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto`. Esta é uma chave privada do Windows e **não deve, em nenhuma hipótese**: ser adicionada ao Git, ser colocada dentro deste repositório, ser enviada ao GitHub, ser compartilhada, ou aparecer em README, documentação pública ou screenshots. O projeto versiona apenas a **referência ao caminho** da chave — nunca a chave em si.
 4. **Autenticação SSH** — utiliza chave configurada localmente no ambiente de execução.
 5. **Endereçamento Tailscale** — os endereços reais permanecem fora do repositório público.
@@ -524,7 +527,7 @@ Trabalho de reorganização realizado em 25/08/2026:
 
 **Administração base:**
 - ✅ Ping via Tailscale (~104 ms, 0% perda)
-- ✅ TCP 8022 (SSH)
+- ✅ TCP <SSH_PORT> (SSH)
 - ✅ TCP 8080 (FastAPI — conectividade, não validação HTTP de endpoint)
 - ✅ SSH manual (senha) e SSH com chave
 - ✅ `admin.ps1`, `launch-admin.bat`
@@ -661,10 +664,10 @@ Este projeto será **independente** do `moto-g7-server-admin` e também da Video
 .\scripts\pipeline-control.ps1
 
 # SSH manual
-ssh -p 8022 <MOTO_USER>@<moto-tailscale-ip>
+ssh -p <SSH_PORT> <MOTO_USER>@<moto-tailscale-ip>
 
 # SSH com chave automática
-ssh -i "$env:USERPROFILE\.ssh\moto_g7_auto" -o IdentitiesOnly=yes -p 8022 <MOTO_USER>@<moto-tailscale-ip>
+ssh -i "$env:USERPROFILE\.ssh\moto_g7_auto" -o IdentitiesOnly=yes -p <SSH_PORT> <MOTO_USER>@<moto-tailscale-ip>
 
 # FastAPI (protótipo Etapa 1, rede Tailscale)
 http://<moto-tailscale-ip>:8080
@@ -677,7 +680,7 @@ http://<moto-tailscale-ip>:8080
 | Sintoma | Onde investigar |
 |---|---|
 | Moto G7 não responde | Rodar `health-check.bat` para isolar em qual camada está a falha |
-| SSH não conecta | Verificar porta `8022` acessível e Tailscale conectado nos dois dispositivos |
+| SSH não conecta | Verificar porta `<SSH_PORT>` acessível e Tailscale conectado nos dois dispositivos |
 | FastAPI inacessível | Verificar porta `8080` via `Test-NetConnection` |
 | Chave SSH não funciona | Verificar se `C:\\Users\\<WINDOWS_USER>\.ssh\moto_g7_auto` existe e se a chave pública está em `~/.ssh/authorized_keys` no Moto G7 |
 | VS Code Task não aparece | Usar `.\scripts\admin.ps1` diretamente no terminal como alternativa |
@@ -696,7 +699,7 @@ http://<moto-tailscale-ip>:8080
 
 ## ⚠️ Security Notes
 
-Não versionar chaves SSH nem `.env`. Não expor as portas `8022`/`8080` no roteador. Não publicar IPs (públicos ou privados) do Windows ou do Moto G7. Proteger a conta Tailscale (login único de acesso a toda a rede privada). Proteger o Windows — a chave sem passphrase depende da segurança do próprio PC. Manter backup local das configurações e credenciais necessárias à operação. Considerar rotação/revogação de chaves SSH no futuro.
+Não versionar chaves SSH nem `.env`. Não expor as portas `<SSH_PORT>`/`8080` no roteador. Não publicar IPs (públicos ou privados) do Windows ou do Moto G7. Proteger a conta Tailscale (login único de acesso a toda a rede privada). Proteger o Windows — a chave sem passphrase depende da segurança do próprio PC. Manter backup local das configurações e credenciais necessárias à operação. Considerar rotação/revogação de chaves SSH no futuro.
 
 ---
 
